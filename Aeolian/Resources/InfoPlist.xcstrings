@@ -1,0 +1,29 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSAudioCaptureUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aeolian changes the volume of separate apps, so it needs access to their sound. Sound is not recorded or sent anywhere."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aeolian меняет громкость отдельных приложений, для этого ему нужен доступ к их звуку. Звук не записывается и никуда не отправляется."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aeolian змінює гучність окремих програм, тому йому потрібен доступ до їхнього звуку. Звук не записується й нікуди не надсилається."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

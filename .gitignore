@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Xcode: the project is generated from project.yml (./scripts/gen.sh)
+*.xcodeproj
+xcuserdata/
+DerivedData/
+*.xcresult
+
+# Output of ./scripts/build.sh
+/build/
+
+# Personal signing settings
+/Config/Local.xcconfig

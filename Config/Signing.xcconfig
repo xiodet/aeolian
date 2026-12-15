@@ -1,0 +1,6 @@
+// Default: "Sign to Run Locally", so the project builds without an Apple certificate.
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = -
+
+// Personal signing settings, not in git. See Local.xcconfig.example.
+#include? "Local.xcconfig"

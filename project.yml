@@ -1,0 +1,71 @@
+name: Aeolian
+
+options:
+  bundleIdPrefix: io.github.xiodet
+  deploymentTarget:
+    macOS: "14.4"
+
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  Aeolian:
+    type: application
+    platform: macOS
+    sources:
+      - path: Aeolian
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.xiodet.aeolian
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Aeolian/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Aeolian/Resources/Aeolian.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+        SWIFT_OBJC_BRIDGING_HEADER: Aeolian/Support/Aeolian-Bridging-Header.h
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+  AeolianTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: AeolianTests
+      # Compiled in directly: tests of pure logic must not launch the app.
+      - path: Aeolian/Audio/GainKernel.c
+      - path: Aeolian/Audio/AudioAppGrouping.swift
+      - path: Aeolian/State/VolumeStore.swift
+      - path: Aeolian/State/VolumeKey.swift
+      - path: Aeolian/State/AccessNotice.swift
+      - path: Aeolian/Audio/OutputChoice.swift
+      - path: Aeolian/Audio/Takeover.swift
+      - path: Aeolian/State/LevelMeter.swift
+      - path: Aeolian/Audio/MicrophoneChoice.swift
+      - path: Aeolian/Audio/NotificationRouting.swift
+      - path: Aeolian/Audio/AppRouting.swift
+      - path: Aeolian/Audio/DeviceSymbol.swift
+      - path: Aeolian/Support/Statistics.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.xiodet.aeolian.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_OBJC_BRIDGING_HEADER: AeolianTests/AeolianTests-Bridging-Header.h
+
+schemes:
+  Aeolian:
+    build:
+      targets:
+        Aeolian: all
+        AeolianTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - AeolianTests
